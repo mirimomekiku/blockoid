@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Blockoid</title>
+<meta name="description" content="Privacy policy for Blockoid, a pixel-art block puzzle game for Android by mirimomekiku.">
+<link rel="canonical" href="https://blockoid.mirimomekiku.space/privacy-policy.html">
+<link rel="icon" type="image/png" href="assets/icon_tanuki.png">
+<meta name="theme-color" content="#162169">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- Full-viewport GSAP dropping pixel-block pile background -->
+<div class="bg-drop-stage" id="bg-drop-stage" aria-hidden="true">
+  <div class="bg-drop-layer" id="bg-drop-layer"></div>
+  <div class="bg-pile-layer" id="bg-pile-layer"></div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="./" aria-label="Blockoid home">
+      <img class="app-badge px" src="assets/icon_tanuki.png" alt="Blockoid icon" width="40" height="40">
+      <img class="wordmark px" src="assets/logo_blockoid.png" alt="Blockoid" width="106" height="36">
+    </a>
+    <nav class="nav" aria-label="Pages">
+      <a class="btn sm" href="./">Home</a>
+      <a class="btn sm" href="privacy-policy.html" aria-current="page">Privacy Policy</a>
+      <a class="btn sm" href="legal.html">Legal</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap doc">
+
+  <article class="doc-card" data-reveal>
+    <div class="ribbon-wrap">
+      <span class="ribbon">
+        <span class="ribbon-star" aria-hidden="true"></span>
+        PRIVACY POLICY
+        <span class="ribbon-star" aria-hidden="true"></span>
+      </span>
+    </div>
+
+    <h1>Blockoid Privacy Policy</h1>
+    <p class="meta">Effective December 18, 2026 &middot; <code>com.mirimomekiku.blockoid</code> &middot; by <strong>mirimomekiku</strong></p>
+
+    <div class="callout">
+      <strong>In short:</strong> Your game progress stays on your device, Blockoid has no accounts
+      and collects no personal information, purchases are handled by Google Play, and any ads are
+      served by Google AdMob under Google&rsquo;s privacy policies and consent controls.
+    </div>
+
+    <h2>AT A GLANCE</h2>
+    <table>
+      <tr>
+        <th>Personal information collected by us</th>
+        <td>None. There are no user accounts, sign-in screens, or developer backend servers.</td>
+      </tr>
+      <tr>
+        <th>Where game progress lives</th>
+        <td>Locally on your device (<code>SharedPreferences</code>). Android Auto Backup may back up your local preferences to your own Google account if enabled in your device settings.</td>
+      </tr>
+      <tr>
+        <th>Advertising</th>
+        <td>Optional rewarded ads and capped between-run ads via Google AdMob (when enabled in release builds), with Google UMP consent where legally required.</td>
+      </tr>
+      <tr>
+        <th>In-app purchases</th>
+        <td>One optional non-consumable purchase (<code>remove_ads</code>), processed entirely by Google Play Billing. We never see your payment details.</td>
+      </tr>
+      <tr>
+        <th>Notifications</th>
+        <td>Optional local 7:00 PM daily reward reminder scheduled on your device only. No push notification server or device token is used.</td>
+      </tr>
+      <tr>
+        <th>How to delete your data</th>
+        <td>Uninstall Blockoid or clear its app storage in Android settings. Because we hold no server-side player data, nothing remains on any server.</td>
+      </tr>
+    </table>
+
+    <h2>1. INFORMATION STORED ON YOUR DEVICE</h2>
+    <p>To save your progress and settings, Blockoid stores the following locally on your phone:</p>
+    <ul>
+      <li>High scores, coins, adventure levels, stars, puzzle completions, daily challenges, and lifetime stats/trophies</li>
+      <li>Unlocked and equipped block skins, background themes, local player nickname, and animal avatar choice</li>
+      <li>Preferences such as audio volumes, music style, haptics, language, accessibility options, High Refresh, and Power Saver</li>
+      <li>Daily reward streak state, local mission progress, and ad frequency counters</li>
+    </ul>
+    <p>This data is never transmitted to mirimomekiku. Clearing app storage or uninstalling the game removes it permanently.</p>
+
+    <h2>2. NO ACCOUNTS, NO PERSONAL DATA</h2>
+    <p>Blockoid does not require registration and does not request or collect your real name, email address, phone number, contacts, precise location, camera, microphone, or photo library. The in-game nickname you choose for your profile card is stored solely on your device.</p>
+
+    <h2>3. ADVERTISING (GOOGLE ADMOB)</h2>
+    <p>Release builds configured with ads use <strong>Google Mobile Ads (AdMob)</strong> to show optional rewarded ads (such as revives or coin bonuses) and capped between-run ads. To deliver, cap, and measure ads, Google may collect device or advertising identifiers, IP address, ad interaction events, and basic diagnostics under Google&rsquo;s own policies.</p>
+    <p>Where required by law (including the EEA, United Kingdom, and Switzerland), Blockoid requests consent through Google&rsquo;s User Messaging Platform (UMP) before showing personalised ads. You can reset or delete your Advertising ID or opt out of personalised ads anytime in Android Settings under <em>Google &gt; Ads</em>.</p>
+    <ul>
+      <li><a href="https://policies.google.com/technologies/partner-sites">How Google uses information from apps that use its services</a></li>
+      <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+    </ul>
+
+    <h2>4. IN-APP PURCHASES (REMOVE ADS)</h2>
+    <p>Blockoid offers an optional one-time <strong>Remove Ads</strong> purchase handled directly by Google Play Billing. Billing transactions and receipts are managed by Google Play; Blockoid only stores a local entitlement flag and restores your entitlement through Google Play when you reinstall.</p>
+
+    <h2>5. PERMISSIONS &amp; LOCAL FEATURES</h2>
+    <ul>
+      <li><strong>Internet (<code>INTERNET</code>):</strong> Used only to display this Privacy Policy inside the game (over HTTPS; cleartext HTTP is blocked app-wide), load ads when enabled, and communicate with Google Play Billing/Review APIs.</li>
+      <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>, <code>RECEIVE_BOOT_COMPLETED</code>):</strong> Optional permission used strictly to schedule local daily reward reminders on your device and restore that schedule after a reboot.</li>
+      <li><strong>Share cards:</strong> Generating a shareable score or profile card creates a temporary image on your device and hands it to Android&rsquo;s system share sheet only when you explicitly tap Share.</li>
+    </ul>
+
+    <h2>6. CHILDREN&rsquo;S PRIVACY</h2>
+    <p>Blockoid is intended for a general audience and is not directed at children under 13 (or the minimum age required in your country). We do not knowingly collect personal information from children.</p>
+
+    <h2>7. CHANGES TO THIS POLICY</h2>
+    <p>If this policy is updated, the revised version will be published on this page with an updated effective date at the top.</p>
+
+    <h2>8. CONTACT</h2>
+    <p>Questions or privacy requests can be sent to the developer via <a href="https://github.com/mirimomekiku">github.com/mirimomekiku</a> or by opening an issue on the <a href="https://github.com/mirimomekiku/blockoid">Blockoid repository</a>.</p>
+  </article>
+
+  <footer class="site-footer" aria-label="Footer navigation">
+    <a class="footer-brand" href="./">
+      <img class="px" src="assets/icon_tanuki.png" alt="" width="28" height="28">
+      BLOCKOID
+    </a>
+    <div class="footer-links">
+      <a href="./">HOME</a>
+      <a href="privacy-policy.html">PRIVACY POLICY</a>
+      <a href="legal.html">LEGAL &amp; LICENCES</a>
+      <a href="https://github.com/mirimomekiku/blockoid">GITHUB</a>
+    </div>
+    <span class="footer-ver">v1.3.0 &middot; ANDROID</span>
+  </footer>
+
+</main>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>

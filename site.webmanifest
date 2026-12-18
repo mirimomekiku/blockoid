@@ -1,0 +1,22 @@
+{
+  "name": "Blockoid: Pixel Block Puzzle",
+  "short_name": "Blockoid",
+  "description": "A cozy pixel-art block puzzle for Android. Drop blocks, clear lines, chain big combos, and collect fun skins and themes just by playing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1035",
+  "theme_color": "#162169",
+  "icons": [
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

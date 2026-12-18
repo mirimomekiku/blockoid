@@ -1138,6 +1138,7 @@ summary:focus-visible {
   background: var(--gold);
   color: var(--navy-deep);
   text-shadow: none;
+  transform: rotate(90deg);
 }
 
 .faq-body {

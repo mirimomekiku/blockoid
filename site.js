@@ -221,7 +221,10 @@
     spawnTimer = setInterval(dropOneBlock, 520);
 
     var resizeDebounce = null;
+    var lastViewportWidth = window.innerWidth;
     window.addEventListener("resize", function () {
+      if (window.innerWidth === lastViewportWidth) return;
+      lastViewportWidth = window.innerWidth;
       clearTimeout(resizeDebounce);
       resizeDebounce = setTimeout(initColumns, 220);
     });
@@ -649,11 +652,16 @@
           if (!pieceFitsAnywhere(piece.shape)) slot.classList.add("is-unfit");
           slot.appendChild(buildPieceDom(piece, false));
           slot.addEventListener("pointerdown", function (e) {
-            if (piece.used) return;
+            if (piece.used || isAnimating) return;
             e.preventDefault();
             selectedSlot = idx;
             updateSlotSelection();
             startDrag(idx, e);
+          });
+          slot.addEventListener("click", function () {
+            if (piece.used || isAnimating) return;
+            selectedSlot = idx;
+            updateSlotSelection();
           });
         }
         demoTrayEl.appendChild(slot);
@@ -698,7 +706,10 @@
       checkGameOver();
     };
 
+    var isAnimating = false;
+
     var placePiece = function (slotIdx, r0, c0) {
+      if (isAnimating) return false;
       var piece = tray[slotIdx];
       if (!piece || piece.used || !canPlace(piece.shape, r0, c0)) return false;
 
@@ -769,11 +780,13 @@
         clearedEls.forEach(function (el, idx) {
           if (idx % 2 === 0) spawnCellSparks(el);
         });
-        var label = totalCleared > 1 ? "DOUBLE CLEAR! +" + bonus : combo > 1 ? "COMBO x" + combo + "! +" + bonus : "NICE CLEAR! +" + bonus;
+        var clearTitle = totalCleared >= 4 ? "MEGA CLEAR!" : totalCleared === 3 ? "TRIPLE CLEAR!" : totalCleared === 2 ? "DOUBLE CLEAR!" : combo > 1 ? "COMBO x" + combo + "!" : "NICE CLEAR!";
+        var label = clearTitle + " +" + bonus;
         spawnDemoPop(label);
         if (demoTipEl) demoTipEl.textContent = "Awesome clear! Keep chaining lines for bigger combos.";
 
         if (hasGsap && !reduced) {
+          isAnimating = true;
           window.gsap.to(clearedEls, {
             scale: 1.22,
             opacity: 0,
@@ -781,6 +794,7 @@
             stagger: 0.015,
             ease: "back.in(2)",
             onComplete: function () {
+              isAnimating = false;
               window.gsap.set(clearedEls, { clearProps: "scale,opacity" });
               renderBoard();
               afterTurn();
@@ -868,6 +882,15 @@
     };
 
     var initDemo = function () {
+      isAnimating = false;
+      if (hasGsap && cells.length > 0) {
+        var flatCells = [];
+        for (var fi = 0; fi < cells.length; fi++) {
+          for (var fj = 0; fj < cells[fi].length; fj++) flatCells.push(cells[fi][fj]);
+        }
+        window.gsap.killTweensOf(flatCells);
+        window.gsap.set(flatCells, { clearProps: "scale,opacity,transform" });
+      }
       score = 0;
       linesCleared = 0;
       combo = 0;
@@ -898,13 +921,28 @@
               var cell = document.createElement("div");
               cell.className = "demo-cell";
               cell.setAttribute("role", "gridcell");
+              cell.tabIndex = 0;
+              cell.setAttribute("aria-label", "Row " + (row + 1) + ", Column " + (col + 1));
               cell.addEventListener("mouseenter", function () {
+                if (selectedSlot >= 0 && tray[selectedSlot] && !tray[selectedSlot].used) {
+                  showPreview(tray[selectedSlot].shape, row, col);
+                }
+              });
+              cell.addEventListener("focus", function () {
                 if (selectedSlot >= 0 && tray[selectedSlot] && !tray[selectedSlot].used) {
                   showPreview(tray[selectedSlot].shape, row, col);
                 }
               });
               cell.addEventListener("click", function () {
                 if (selectedSlot >= 0 && tray[selectedSlot] && !tray[selectedSlot].used) {
+                  if (placePiece(selectedSlot, row, col)) {
+                    clearPreview();
+                  }
+                }
+              });
+              cell.addEventListener("keydown", function (e) {
+                if ((e.key === "Enter" || e.key === " ") && selectedSlot >= 0 && tray[selectedSlot] && !tray[selectedSlot].used) {
+                  e.preventDefault();
                   if (placePiece(selectedSlot, row, col)) {
                     clearPreview();
                   }
@@ -936,16 +974,12 @@
     var arrow = details.querySelector(".faq-arrow");
     if (!summary || !body) return;
 
-    // Set initial chevron orientation for initially-open items
-    if (arrow && details.open) {
-      if (hasGsap) {
-        window.gsap.set(arrow, { rotation: 90 });
-      } else {
-        arrow.style.transform = "rotate(90deg)";
-      }
-    }
-
     if (!hasGsap || reduced) return;
+
+    // Set initial chevron orientation for GSAP-animated items
+    if (arrow && details.open) {
+      window.gsap.set(arrow, { rotation: 90 });
+    }
     var animating = false;
 
     summary.addEventListener("click", function (e) {
